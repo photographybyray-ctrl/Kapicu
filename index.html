@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kapicú Scoreboard</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f2f2f2">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #f2f2f2;
+        padding: 20px;
+    }
+    h1 { color: #333; }
+    .score {
+        font-size: 2em;
+        margin: 10px;
+    }
+    button {
+        font-size: 1em;
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>Kapicú Scoreboard</h1>
+
+<div>
+    <h2>🇵🇷 Team Puerto Rico</h2>
+    <div id="scorePR" class="score">0</div>
+    <input type="number" id="addPR" placeholder="Points">
+    <button onclick="addPoints('PR')">Add Points</button>
+</div>
+
+<hr>
+
+<div>
+    <h2>🇺🇸 Team New Jersey</h2>
+    <div id="scoreNJ" class="score">0</div>
+    <input type="number" id="addNJ" placeholder="Points">
+    <button onclick="addPoints('NJ')">Add Points</button>
+</div>
+
+<hr>
+
+<h2 id="winner" style="color:red;"></h2>
+<button onclick="resetGame()">Reset Game</button>
+
+<script>
+let scorePR = 0;
+let scoreNJ = 0;
+const WIN_SCORE = 200;
+
+function addPoints(team) {
+    if (document.getElementById("winner").innerText) return;
+
+    let points = team === 'PR' ? parseInt(document.getElementById('addPR').value) || 0
+                               : parseInt(document.getElementById('addNJ').value) || 0;
+
+    if (team === 'PR') {
+        scorePR += points;
+        document.getElementById('scorePR').innerText = scorePR;
+        document.getElementById('addPR').value = '';
+    } else {
+        scoreNJ += points;
+        document.getElementById('scoreNJ').innerText = scoreNJ;
+        document.getElementById('addNJ').value = '';
+    }
+
+    checkWinner();
+}
+
+function checkWinner() {
+    if (scorePR >= WIN_SCORE) {
+        document.getElementById("winner").innerText = "🏆 Team Puerto Rico Wins!";
+    } else if (scoreNJ >= WIN_SCORE) {
+        document.getElementById("winner").innerText = "🏆 Team New Jersey Wins!";
+    }
+}
+
+function resetGame() {
+    scorePR = 0;
+    scoreNJ = 0;
+    document.getElementById('scorePR').innerText = scorePR;
+    document.getElementById('scoreNJ').innerText = scoreNJ;
+    document.getElementById("winner").innerText = '';
+    document.getElementById('addPR').value = '';
+    document.getElementById('addNJ').value = '';
+}
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+</body>
+</html>
